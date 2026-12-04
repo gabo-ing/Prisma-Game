@@ -8,3 +8,4 @@ Juego de bioseguridad antártica del proyecto PRISMA (ANID – SCIA Anillos ATE2
 - Conteo de jugadas del navegador (solo equipo): añadir `#datos`.
 
 Las fotos y dibujos tienen sus créditos dentro del juego. No se guardan nombres ni datos personales.
+- Modo guiado (en grupo, con una persona guía, pantalla grande): `guiada.html`.
