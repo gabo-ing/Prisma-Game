@@ -242,7 +242,7 @@ body.tv #app{max-width:1400px}
     <p id="finName" style="font-weight:700;font-size:1.2rem"></p>
     <div class="bigscore" id="finScore"></div>
     <p style="font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--parka-osc)" id="finRank"></p>
-    <p class="small" id="finBoard">Muestra esta pantalla en el stand de PRISMA.</p>
+    <p class="small" id="finBoard">Comparte tu puntaje con quienes te acompañan.</p>
     <p class="small" id="finMini" hidden></p>
   </div>
   <div class="card stack">
@@ -276,7 +276,7 @@ body.tv #app{max-width:1400px}
 <!-- TV / STAND -->
 <section data-screen="tv" class="stack" hidden>
   <div class="tv-head">
-    <div style="display:flex;gap:14px;align-items:center"><span class="logo" role="img" aria-label="Logo PRISMA Antártica" style="width:84px"></span><div><p class="kicker">Proyecto PRISMA · FestiCiencia UTalca</p><h1>Operación Polizón</h1></div></div>
+    <div style="display:flex;gap:14px;align-items:center"><span class="logo" role="img" aria-label="Logo PRISMA Antártica" style="width:84px"></span><div><p class="kicker">Proyecto PRISMA · Universidad de Talca</p><h1>Operación Polizón</h1></div></div>
     <button class="btn sec" id="btnDemo" style="width:auto">Jugar en esta pantalla</button>
   </div>
   <div class="tv-grid">
@@ -1279,7 +1279,7 @@ function route(){
   var tv = location.hash === "#tv";
   LONG = location.hash === "#charla";
   $("#modeNote").textContent = LONG ? "Versión completa para charlas · 4 rondas · 6 a 9 minutos" : "3 rondas · 3 a 5 minutos";
-  $("#modeLink").textContent = LONG ? "Volver a la versión corta (feria)" : "¿Es para una charla o una clase? Abrir la versión completa";
+  $("#modeLink").textContent = LONG ? "Volver a la versión corta" : "¿Es para una charla o una clase? Abrir la versión completa";
   $("#modeLink").setAttribute("href", LONG ? "#feria" : "#charla");
   document.body.classList.toggle("tv", tv);
   stopRound();

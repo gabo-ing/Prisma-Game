@@ -1,9 +1,9 @@
 # Operación Polizón
 
-Juego de bioseguridad antártica del proyecto PRISMA (ANID – SCIA Anillos ATE250059), Universidad de Talca. Hecho para FestiCiencia UTalca 2026.
+Juego de bioseguridad antártica del proyecto PRISMA (ANID – SCIA Anillos ATE250059), Universidad de Talca.
 
 - Juego: abrir `index.html` (o la página publicada).
-- Pantalla del stand: añadir `#tv` al final del enlace.
+- Pantalla grande (TV): añadir `#tv` al final del enlace.
 - Versión para charlas: añadir `#charla`.
 - Conteo de jugadas del navegador (solo equipo): añadir `#datos`.
 
