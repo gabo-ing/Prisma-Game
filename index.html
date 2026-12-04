@@ -93,12 +93,16 @@ details summary{cursor:pointer;font-weight:700}
 .refs{font-size:.8rem;padding-left:18px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .refs a{color:var(--oceano);word-break:break-all}
 /* TV */
-body.sim{padding:0;background:var(--hielo)}
+body.sim{margin:0;padding:0;background:var(--hielo)}
 body.sim #app{max-width:none;padding:0}
 body.sim .tv-head,body.sim .tv-grid>div:not(.future),body.sim [data-screen=tv]>p{display:none}
 body.sim .tv-grid{grid-template-columns:1fr}
-body.sim .future{width:100%;max-width:calc((100vh - 252px) * 1.875 + 44px);margin:0 auto;gap:8px}
-body.sim .fut-text{min-height:1.4em;font-size:clamp(1rem,1.8vw,1.6rem)}
+/* La tarjeta llena la ventana: el texto ocupa lo que necesita y el dibujo se achica. */
+body.sim .future{box-sizing:border-box;width:100%;max-width:1500px;height:100vh;margin:0 auto;gap:8px;overflow:auto}
+body.sim .future>*{flex:none}
+body.sim .future svg{flex:1 1 0;height:0;min-height:150px}
+body.sim .fut-text{min-height:2.5em;font-size:clamp(1rem,min(1.8vw,3.2vh),1.6rem)}
+body.sim #futureNote{font-size:clamp(.7rem,1.9vh,.95rem)}
 body.tv #app{max-width:1400px}
 .tv-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.tv-grid{grid-template-columns:1fr}}
@@ -1282,6 +1286,14 @@ $("#btnBorrar").onclick = function(){ if (confirm("¿Borrar todo el conteo de es
 $("#btnVolver").onclick = function(){ location.hash = ""; };
 
 /* ---------- Ruteo ---------- */
+/* En la vista solo-simulación el SVG puede quedar más ancho o alto que su dibujo: se recorta al marco. */
+function clipSim(){
+  var v = $("#futureSvg"), w = v.clientWidth, h = v.clientHeight;
+  if (!document.body.classList.contains("sim") || !w || !h){ v.style.clipPath = ""; return; }
+  var k = Math.min(w / 450, h / 240);
+  v.style.clipPath = "inset(" + ((h - 240 * k) / 2) + "px " + ((w - 450 * k) / 2) + "px round 14px)";
+}
+if (window.ResizeObserver) new ResizeObserver(clipSim).observe($("#futureSvg"));
 function route(){
   var sim = location.hash === "#sim", tv = location.hash === "#tv" || sim;
   document.body.classList.toggle("sim", sim);
