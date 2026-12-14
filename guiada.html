@@ -102,12 +102,12 @@ figure img,figure.dib img{transition:height .4s}
     <p class="kicker" id="kick"></p>
     <h2 id="q"></h2>
     <figure id="fig"><img id="figImg" alt=""><figcaption id="figCap"></figcaption></figure>
-    <button class="btn" id="ask" type="button">Ver la pregunta →</button>
     <div class="pair" id="pair" hidden>
       <figure><img src="img/planta-deschampsia.png" alt="Dibujo del pasto antártico"><figcaption><b>Pasto antártico</b><br><i>Deschampsia antarctica</i></figcaption></figure>
       <figure><img src="img/planta-colobanthus.png" alt="Dibujo del clavelito antártico"><figcaption><b>Clavelito antártico</b><br><i>Colobanthus quitensis</i></figcaption></figure>
     </div>
     <p class="src" id="pairSrc" hidden>Plantas con flor nativas de la Antártica: INACH (2021).</p>
+    <button class="btn" id="ask" type="button">Ver la pregunta →</button>
     <div class="opts" id="opts"></div>
     <div class="fb" id="fb" aria-live="polite" hidden></div>
     <button class="btn" id="next" hidden>Siguiente</button>
@@ -154,10 +154,10 @@ function showPhoto(k){
 function autoPhotos(){ clearInterval(shT); shT = setInterval(function(){ showPhoto(shI + 1); }, 7000); }
 var PLANTS = { d: ["img/planta-deschampsia.png", 12], c: ["img/planta-colobanthus.png", 11], p: ["img/planta-poa.png", 11] };
 var SC = [
- { k: "Vivir en el extremo", q: "Solo dos plantas con flor son nativas. ¿Cómo sobreviven allá?", info: 1,
+ { k: "Vivir en el extremo", q: "Solo dos plantas con flor son nativas de la Antártica", info: 1,
    o: [["❄️", "Frío", "El pasto antártico fabrica proteínas anticongelantes, que quedan entre sus células y ayudan a controlar el hielo. En el clavelito antártico no se encontró esa actividad.", "Bravo & Griffith (2005)"],
        ["☀️", "Radiación UV", "Con más radiación UV-B, el pasto antártico acumula más de algunos compuestos que actúan como filtro solar. Aun así, crece menos.", "Ruhland et al. (2005)"]],
-   talk: "¿Qué plantas se imaginan que crecen en la Antártica? ¿Cómo sobrevivirán allá?" },
+   talk: "¿Conocían estas plantas? ¿Cómo creen que sobreviven allá?" },
  { k: "Antes de bajar del barco", q: "Vas a desembarcar y tus botas tienen barro. ¿Qué haces?", img: ["img/desembarco-zodiac.jpg", "Desembarco de equipos en la playa. Foto: Gabriel Ballesteros, ECA 54 (2018)"],
    o: [["🧽", "Las lavo y reviso la suela", 1], ["🥾", "Bajo así no más", 0]], sprout: 2,
    ok: "Botas limpias: las semillas no bajan contigo.", no: "El barro de la suela llevaba semillas. ¡Mira el paisaje!",
@@ -205,7 +205,7 @@ function snap(){ return { poas: poas.map(function(p){ return [p.x, p.y]; }), spo
 function restore(k){ var sn = snaps[k]; poas = sn.poas.map(function(a){ return { x: a[0], y: a[1] }; }); spots = sn.spots.slice(); drawLand(); }
 function ask(){
   asked = true; $("#talkBar").classList.add("mini"); $("#q").hidden = false; $("#opts").hidden = false; $("#ask").hidden = true;
-  if (SC[i].info){ answered = true; $("#pair").hidden = false; $("#pairSrc").hidden = false; $("#next").hidden = false; }
+  if (SC[i].info){ answered = true; $("#next").hidden = false; }
 }
 function fbAdd(tag, txt, cls){ var e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; $("#fb").appendChild(e); }
 function tema(b, o){
@@ -217,7 +217,8 @@ function tema(b, o){
 function render(){
   var s = SC[i]; answered = false; asked = false; snaps[i] = snap(); $("#juego").classList.remove("answered");
   $("#talkBar").classList.remove("mini"); $("#q").hidden = true; $("#opts").hidden = true; $("#ask").hidden = false; $("#pair").hidden = true; $("#pairSrc").hidden = true;
-  $("#ask").textContent = s.info ? "Ver las plantas →" : "Ver la pregunta →";
+  $("#ask").textContent = s.info ? "Ver cómo sobreviven →" : "Ver la pregunta →";
+  if (s.info){ $("#q").hidden = false; $("#pair").hidden = false; $("#pairSrc").hidden = false; }
   /* La Poa de la última escena tiene que estar a la vista aunque no haya llegado ninguna antes. */
   if (s.arrive && !poas.length) sprout(s.arrive);
   dots(); $("#count").textContent = countTxt();
